@@ -4,6 +4,7 @@ title: "What Is a Policy? Just Ask Anyone Buying a Car."
 date: 2026-07-01
 excerpt: "People ask me to define a policy in one sentence. I never give them one. I give them a car lot instead."
 author: John Brandon Elam
+series: decision-systems
 tags: [decision-systems, policy, strategy]
 cta:
   eyebrow: "Still making the tradeoff in the moment?"

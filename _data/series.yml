@@ -1,0 +1,6 @@
+# Blog series. Each post sets `series: <key>` in its front matter.
+# Drives the filter on blog.html, the tag on each post, and the homepage links.
+- key: decision-systems
+  name: Decision Systems
+- key: games
+  name: Gaming Is Good

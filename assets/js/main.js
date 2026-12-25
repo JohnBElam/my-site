@@ -19,6 +19,8 @@
  *                              view so the first quote is always seen first.
  *   6. Hero typing effect  — type out .typed-tagline[data-typed], then fade the
  *                            blinking cursor.
+ *   7. Blog series filter  — on /blog/, [data-post-filter] buttons show one
+ *                            series at a time. ?series=<key> preselects one.
  *
  * No framework. Everything is wrapped in a single IIFE so nothing leaks onto
  * window.
@@ -213,5 +215,40 @@
 
       setTimeout(typeChar, 400);
     }
+  }
+
+  // Blog series filter — the bar ships hidden so visitors without JS just see
+  // every post. The choice is kept in the URL so a filtered view can be shared.
+  var postFilter = document.querySelector('[data-post-filter]');
+  if (postFilter) {
+    var filterButtons = postFilter.querySelectorAll('[data-series]');
+    var postItems = document.querySelectorAll('.post-list-item[data-series]');
+
+    function showSeries(key) {
+      filterButtons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.series === key));
+      });
+      postItems.forEach(function (item) {
+        item.hidden = key !== 'all' && item.dataset.series !== key;
+      });
+    }
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.dataset.series;
+        var url = new URL(window.location.href);
+        if (key === 'all') url.searchParams.delete('series');
+        else url.searchParams.set('series', key);
+        history.replaceState(null, '', url);
+        showSeries(key);
+      });
+    });
+
+    var requested = new URLSearchParams(window.location.search).get('series');
+    var known = Array.prototype.some.call(filterButtons, function (btn) {
+      return btn.dataset.series === requested;
+    });
+    showSeries(known ? requested : 'all');
+    postFilter.hidden = false;
   }
 })();

@@ -4,6 +4,7 @@ title: "You Already Have Data. It Lives in Frank."
 date: 2026-10-20
 excerpt: "Clients ask how you start without data. You do what you were going to do anyway. Then you tell the computer."
 author: John Brandon Elam
+series: decision-systems
 tags: [decision-systems, priors, supply-chain, judgment]
 cta:
   eyebrow: "The range is still in someone's head?"
