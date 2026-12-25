@@ -7,14 +7,23 @@ description: Essays and writing — on-site and elsewhere.
 <article class="page blog-page">
   <header class="page-header">
     <h1 class="page-title">Blog</h1>
-    <p class="page-lead">Latest posts and essays.</p>
+    <p class="page-lead">Essays on decision systems, and on the games that teach them.</p>
   </header>
+
+  <div class="post-filter" role="group" aria-label="Filter posts by series" data-post-filter hidden>
+    <button type="button" class="post-filter-btn" data-series="all" aria-pressed="true">All <span class="post-filter-count">{{ site.posts | size }}</span></button>
+    {% for s in site.data.series %}
+    {% assign series_posts = site.posts | where: "series", s.key %}
+    <button type="button" class="post-filter-btn" data-series="{{ s.key }}" aria-pressed="false">{{ s.name }} <span class="post-filter-count">{{ series_posts | size }}</span></button>
+    {% endfor %}
+  </div>
 
   <ul class="post-list post-list-full">
     {% for post in site.posts %}
-    <li class="post-list-item">
+    <li class="post-list-item" data-series="{{ post.series }}">
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
+      {% include series_tag.html key=post.series %}
       {% if post.philosophy %}<span class="post-tag">Philosophy</span>{% endif %}
       {% if post.excerpt %}<p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</p>{% endif %}
     </li>
@@ -22,6 +31,6 @@ description: Essays and writing — on-site and elsewhere.
   </ul>
 
   <h2 class="subsection-title">Writing elsewhere</h2>
-  <p class="section-intro prose">More essays on <a href="https://medium.com/@john-elam" target="_blank" rel="noopener">Medium (@john-elam)</a> — Decision Systems and the <em>Gaming Is Good</em> series.</p>
+  <p class="section-intro prose">Most of these essays also live on <a href="https://medium.com/@john-elam" target="_blank" rel="noopener">Medium (@john-elam)</a> — Decision Systems and the <em>Gaming Is Good</em> series.</p>
   {% include external_links_list.html %}
 </article>

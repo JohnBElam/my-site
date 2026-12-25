@@ -1,0 +1,1 @@
+{% assign series = site.data.series | where: "key", include.key | first %}{% if series %}<a class="post-tag post-tag--{{ series.key }}" href="{{ '/blog/' | relative_url }}?series={{ series.key }}">{{ series.name }}</a>{% endif %}

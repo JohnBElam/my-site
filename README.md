@@ -40,7 +40,7 @@ Until you set `formspree_id`, the site shows a short note telling you to add it.
 - **Site title / tagline:** `_config.yml` → `title`, `description`.
 - **Books:** `_data/books.yml`. *The Decision Factory* is the main spotlight; add other Bit Bros books there or on `books.html`.
 - **Writing elsewhere (Medium):** `_data/external_links.yml` — add your Decision Systems and Gaming Is Good article titles and URLs.
-- **On-site blog:** Add markdown files in `_posts/` with front matter (`layout: post`, `title`, `date`, `excerpt`).
+- **On-site blog:** Add markdown files in `_posts/` with front matter (`layout: post`, `title`, `date`, `excerpt`, `series`). `series` is `decision-systems` or `games` (defined in `_data/series.yml`) and drives the filter on `/blog/`; link to a filtered view with `/blog/?series=games`. Posts imported from Medium also carry `medium_url`.
 - **Decision Gospel:** Lives at [thedecisiongospel.com](https://thedecisiongospel.com/). Thin redirect stubs under `decision-gospel/` keep old `/decision-gospel/*` bookmarks working (best-effort map to matching paths on the new site). The header tab links out to the external site.
 - **Gaming Is Good (mini-site):** HTML under `gaming-is-good/`; permalink pattern via `_config.yml`.
 - **Life Objective Function (mini-site):** Standalone HTML under `life-objective-function/` (`index.html` is "The Formula", `life-decays.html` is "The Decay Curves", `the-lives.html` is "The Lives"); permalink set in `_config.yml` defaults; linked from the main header as **The Formula**.

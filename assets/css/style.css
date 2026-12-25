@@ -818,6 +818,66 @@ body {
   margin-left: var(--space-sm);
 }
 
+.post-list-item a.post-tag,
+.post-header a.post-tag {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.post-list-item a.post-tag {
+  margin: var(--space-sm) 0 0;
+}
+
+.post-list-item a.post-tag--games,
+.post-header a.post-tag--games {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.post-list-item a.post-tag:hover,
+.post-header a.post-tag:hover {
+  text-decoration: underline;
+}
+
+/* Series filter on /blog/ (shown by main.js; without JS the full list stays) */
+.post-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.post-filter[hidden] {
+  display: none;
+}
+
+.post-filter-btn {
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.post-filter-btn:hover {
+  border-color: var(--color-accent);
+}
+
+.post-filter-btn[aria-pressed="true"] {
+  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.post-filter-count {
+  margin-left: var(--space-xs);
+  opacity: 0.75;
+}
+
 /* ----- Contact ----- */
 .section-contact {
   max-width: 900px;
@@ -1011,6 +1071,24 @@ body {
 
 .post-content {
   margin-top: var(--space-xl);
+}
+
+.post-content figure {
+  margin: var(--space-lg) 0;
+}
+
+.post-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.post-content figcaption {
+  margin-top: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 .post-content h2 {

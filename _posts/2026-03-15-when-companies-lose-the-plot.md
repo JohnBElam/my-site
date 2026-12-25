@@ -5,6 +5,7 @@ subtitle: "FedEx just told us exactly where they're headed. I've seen this movie
 date: 2026-03-15
 excerpt: "FedEx just told us exactly where they're headed. I've seen this movie before."
 author: John Brandon Elam
+series: decision-systems
 tags: [decision-systems, strategy, AI, logistics, transformation]
 cta:
   eyebrow: "About to get faster in the wrong direction?"
